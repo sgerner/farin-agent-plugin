@@ -1,0 +1,14 @@
+{
+	"name": "farin",
+	"description": "Farin for Claude and other AI agents.",
+	"owner": {
+		"name": "Farin"
+	},
+	"plugins": [
+		{
+			"name": "farin",
+			"source": "./",
+			"description": "Work with your Farin account: ordering, recipes, production, wholesale, schedules, tasks and your website."
+		}
+	]
+}

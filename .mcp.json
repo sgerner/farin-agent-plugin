@@ -1,0 +1,8 @@
+{
+	"mcpServers": {
+		"farin": {
+			"type": "http",
+			"url": "https://farin.app/api/mcp"
+		}
+	}
+}

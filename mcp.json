@@ -1,0 +1,22 @@
+{
+	"$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+	"mcpServers": {
+		"farin": {
+			"type": "streamable-http",
+			"url": "https://farin.app/api/mcp",
+			"extensions": {
+				"com.openai": {
+					"auth": {
+						"type": "oauth",
+						"authorizationUrl": "https://farin.app/oauth/authorize",
+						"tokenUrl": "https://farin.app/api/oauth/token",
+						"registrationUrl": "https://farin.app/api/oauth/register",
+						"client": {
+							"mode": "dcr"
+						}
+					}
+				}
+			}
+		}
+	}
+}

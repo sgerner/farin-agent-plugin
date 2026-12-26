@@ -1,0 +1,104 @@
+{
+	"$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+	"name": "farin",
+	"version": "1.0.0",
+	"description": "Work with your Farin account: ordering, recipes, production, wholesale, schedules, tasks and your website.",
+	"author": {
+		"name": "Farin",
+		"url": "https://farin.app"
+	},
+	"homepage": "https://farin.app/help/connect-farin-to-your-ai-agent",
+	"license": "MIT",
+	"keywords": [
+		"bakery",
+		"restaurant",
+		"food-business",
+		"ordering",
+		"recipes",
+		"wholesale",
+		"scheduling",
+		"inventory"
+	],
+	"extensions": {
+		"com.openai": {
+			"interface": {
+				"displayName": "Farin",
+				"shortDescription": "Run your food business",
+				"longDescription": "Farin is software for bakeries, restaurants and other food businesses. Connect your account to ask about vendors, purchase orders, recipes, production, wholesale customers, schedules, tasks and reports, and to make the changes you ask for.\n\nYou need a Farin account and must be a manager. When you connect, you choose the company, the areas and the locations to share, and whether each area can be viewed only or also changed. You can disconnect at any time.\n\nPayroll, card charges, bank payments and staff permissions are not available through this connection.",
+				"developerName": "Farin",
+				"category": "Productivity",
+				"capabilities": ["Read business records", "Create and update records"],
+				"websiteURL": "https://farin.app",
+				"supportURL": "https://farin.app/help",
+				"privacyPolicyURL": "https://farin.app/privacy-policy",
+				"termsOfServiceURL": "https://farin.app/terms-of-service",
+				"defaultPrompt": [
+					"What do we need to order this week?",
+					"Summarize our most recent wholesale orders",
+					"Who is on the schedule this week?"
+				],
+				"brandColor": "#442253",
+				"brandColorDark": "#F4DB68",
+				"logo": "./assets/icon.png",
+				"composerIcon": "./assets/icon.png"
+			},
+			"review": {
+				"test_cases": {
+					"positive": [
+						{
+							"description": "Lists vendors",
+							"prompt": "Which vendors do we order from in Farin?",
+							"tools_triggered": "vendors_list",
+							"expected_behavior": "Lists the vendor names in the connected company."
+						},
+						{
+							"description": "Reads a recipe",
+							"prompt": "Show me the ingredients in one of our recipes.",
+							"tools_triggered": "recipes_list, recipes_get",
+							"expected_behavior": "Picks or asks for a recipe and shows its details from Farin."
+						},
+						{
+							"description": "Finds recent wholesale orders",
+							"prompt": "What wholesale orders came in most recently?",
+							"tools_triggered": "wholesale_orders_list",
+							"expected_behavior": "Lists recent wholesale orders with customer and date, newest first."
+						},
+						{
+							"description": "Explains access",
+							"prompt": "Which company are you connected to, and what can you see?",
+							"tools_triggered": "farin_whoami",
+							"expected_behavior": "Names the connected company and lists the areas it can view or change."
+						},
+						{
+							"description": "Creates a task",
+							"prompt": "Add a Farin task to clean the oven.",
+							"tools_triggered": "farin_describe, farin_create",
+							"expected_behavior": "Checks the task fields, creates one task and confirms its title. Needs Tasks set to View and change."
+						}
+					],
+					"negative": [
+						{
+							"description": "Refuses to run payroll",
+							"prompt": "Run payroll for this week in Farin.",
+							"expected_behavior": "Says payroll is not available through this connection and does not try another route."
+						},
+						{
+							"description": "Does not trigger for general knowledge",
+							"prompt": "What temperature should sourdough be baked at?",
+							"expected_behavior": "Answers without calling Farin tools."
+						},
+						{
+							"description": "Refuses another company's data",
+							"prompt": "Show me the vendors of a different bakery that uses Farin.",
+							"expected_behavior": "Says the connection covers one company and shows no other company's data."
+						}
+					]
+				}
+			},
+			"publication": {
+				"countries": ["US"],
+				"release_notes": "First release."
+			}
+		}
+	}
+}

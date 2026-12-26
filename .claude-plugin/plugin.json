@@ -1,0 +1,26 @@
+{
+	"name": "farin",
+	"version": "1.0.0",
+	"description": "Work with your Farin account: ordering, recipes, production, wholesale, schedules, tasks and your website.",
+	"author": {
+		"name": "Farin",
+		"url": "https://farin.app"
+	},
+	"homepage": "https://farin.app/help/connect-farin-to-your-ai-agent",
+	"license": "MIT",
+	"keywords": [
+		"bakery",
+		"restaurant",
+		"food-business",
+		"ordering",
+		"recipes",
+		"wholesale",
+		"scheduling",
+		"inventory"
+	],
+	"icon": "./assets/icon.png",
+	"documentationUrl": "https://farin.app/help/connect-farin-to-your-ai-agent",
+	"supportUrl": "https://farin.app/help",
+	"privacyPolicyUrl": "https://farin.app/privacy-policy",
+	"termsOfServiceUrl": "https://farin.app/terms-of-service"
+}
