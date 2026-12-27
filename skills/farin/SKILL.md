@@ -12,10 +12,13 @@ If the Farin tools are missing, ask the user to connect `https://farin.app/api/m
 
 ## Find the right data
 
-1. Use a shortcut when one fits: `vendors_list`, `orders_list`, `recipes_list`, `ingredients_list`, `customers_list`, `wholesale_orders_list`, `tasks_list`, `shifts_list`, `timecards_list`, `accounting_retail_performance_report`.
-2. Otherwise call `farin_describe` with no arguments for the areas, then with `domain`, then with `domain` and `resource` for its fields and actions.
-3. Read with `farin_query`. Ask for only the `columns` you need, filter with `filter`, and set a small `limit`.
-4. If a path has more parts than a resource, use `farin_read_path` with a path that `farin_describe` lists.
+1. Use a shortcut when one fits: `vendors_list`, `orders_list`, `recipes_list`, `ingredients_list`, `customers_list`, `wholesale_orders_list`, `tasks_list`, `locations_list`, `shifts_list`, `timecards_list`, `accounting_retail_performance_report`.
+2. For what is inside a recipe or order, use `recipe_ingredients_list`, `order_items_list` or `wholesale_order_items_list` with a filter for its ID.
+3. Otherwise call `farin_describe` with no arguments for the areas, then with `domain`, then with `domain` and `resource` for its fields and actions.
+4. Read with `farin_query`. Ask for only the `columns` you need, filter with `filter`, and set a small `limit`.
+5. If a path has more parts than a resource, use `farin_read_path` with a path that `farin_describe` lists.
+
+Some apps, including ChatGPT, offer only the shortcuts. If `farin_describe` is missing, use the shortcuts and send the user to Farin for anything else.
 
 Do not guess resource names, columns or IDs. If a filter returns nothing, say so. Do not answer from unrelated rows. If results fill the `limit`, there may be more, so read the next `page` before giving a total.
 
@@ -29,13 +32,13 @@ Do not guess resource names, columns or IDs. If a filter returns nothing, say so
 | Tasks and checklists             | `tasks_list`, area `tasks`                                  |
 | Sales performance                | `accounting_retail_performance_report`                      |
 
-`shifts_list` and `timecards_list` need a location ID and the Monday the week starts on. Find locations with `farin_query`, area `config`, resource `locations`.
+`shifts_list` and `timecards_list` need a location ID and the Monday the week starts on. Find locations with `locations_list`.
 
 ## Make changes safely
 
 1. Read the current record first.
 2. Tell the user what will change, and get a clear yes before you delete, email anyone, submit an order, or change several records.
-3. Use `farin_create`, `farin_update` or `farin_delete` for records, and `farin_run_action` for actions `farin_describe` lists.
+3. Use `tasks_create`, `tasks_update`, `customers_create` or `customers_update` when one fits. `tasks_create` needs a project from `task_projects_list` and a location. Otherwise use `farin_create`, `farin_update` or `farin_delete` for records, and `farin_run_action` for actions `farin_describe` lists.
 4. Read the record again and report what is saved.
 
 If a change fails or times out, check whether it was saved before you try again, so you do not create a duplicate.

@@ -1,7 +1,7 @@
 {
 	"$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
 	"name": "farin",
-	"version": "1.0.1",
+	"version": "1.1.0",
 	"description": "Work with your Farin account: ordering, recipes, production, wholesale, schedules, tasks and your website.",
 	"author": {
 		"name": "Farin",
@@ -24,7 +24,7 @@
 			"interface": {
 				"displayName": "Farin",
 				"shortDescription": "Run your food business",
-				"longDescription": "Farin is software for bakeries, restaurants and other food businesses. Connect your account to ask about vendors, purchase orders, recipes, production, wholesale customers, schedules, tasks and reports, and to make the changes you ask for.\n\nYou need a Farin account and must be a manager. When you connect, you choose the company, the areas and the locations to share, and whether each area can be viewed only or also changed. You can disconnect at any time.\n\nPayroll, card charges, bank payments and staff permissions are not available through this connection.",
+				"longDescription": "Farin is software for bakeries, restaurants and other food businesses. Connect your account to ask about vendors, purchase orders, recipes, wholesale customers and orders, schedules, tasks, equipment and sales. You can also add and update tasks and customers, draft a wholesale order from a purchase order, and record a customer credit.\n\nYou need a Farin account and must be a manager. When you connect, you choose the company, the areas and the locations to share, and whether each area can be viewed only or also changed. You can disconnect at any time.\n\nPayroll, card charges, bank payments and staff permissions are not available through this connection.",
 				"developerName": "Farin",
 				"category": "Productivity",
 				"capabilities": ["Read business records", "Create and update records"],
@@ -54,8 +54,8 @@
 						{
 							"description": "Reads a recipe",
 							"prompt": "Show me the ingredients in one of our recipes.",
-							"tools_triggered": "recipes_list, recipes_get",
-							"expected_behavior": "Picks or asks for a recipe and shows its details from Farin."
+							"tools_triggered": "recipes_list, recipe_ingredients_list, ingredients_list",
+							"expected_behavior": "Picks or asks for a recipe and lists its ingredients and amounts from Farin."
 						},
 						{
 							"description": "Finds recent wholesale orders",
@@ -72,8 +72,8 @@
 						{
 							"description": "Creates a task",
 							"prompt": "Add a Farin task to clean the oven.",
-							"tools_triggered": "farin_describe, farin_create",
-							"expected_behavior": "Checks the task fields, creates one task and confirms its title. Needs Tasks set to View and change."
+							"tools_triggered": "task_projects_list, locations_list, tasks_create",
+							"expected_behavior": "Picks or asks for a project and location, creates one task and confirms its title. Needs Tasks set to View and change."
 						}
 					],
 					"negative": [

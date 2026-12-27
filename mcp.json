@@ -3,7 +3,7 @@
 	"mcpServers": {
 		"farin": {
 			"type": "streamable-http",
-			"url": "https://farin.app/api/mcp",
+			"url": "https://farin.app/api/mcp/chatgpt",
 			"extensions": {
 				"com.openai": {
 					"auth": {
