@@ -33,9 +33,10 @@ hermes mcp add farin --url https://farin.app/api/mcp --auth oauth
 - `plugin.json` and `mcp.json`: ChatGPT and Codex.
 - `.claude-plugin/` and `.mcp.json`: Claude.
 - `.grok-plugin/`: Grok.
+- `hermes/`: Hermes.
 
 ## Privacy and safety
 
-The plugin contains no code that runs on your computer. Your agent sends requests to `farin.app`, which returns only what you approved. Payroll, card charges, bank payments and staff permissions are never available. Disconnect any time on [API Keys](https://farin.app/config/api-keys) in Farin.
+The plugin contains no code that runs on your computer. Your agent sends requests to `farin.app`, which returns only what you approved. If you choose **View and change** for an area, the agent can create, update and delete records there. Payroll, card charges, bank payments and staff permissions are never available. Disconnect any time on [API Keys](https://farin.app/config/api-keys) in Farin.
 
 [Privacy policy](https://farin.app/privacy-policy) · [Terms](https://farin.app/terms-of-service) · [Help](https://farin.app/help)
